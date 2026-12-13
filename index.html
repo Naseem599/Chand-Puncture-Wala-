@@ -618,7 +618,7 @@
       <div class="tyre-mode-bar" role="group" aria-label="3D Tyre Mode">
         <button type="button" class="mode-pill active" data-mode="tubeless">🛞 Tubeless Tyre (₹50)</button>
         <button type="button" class="mode-pill" data-mode="tube">🚲 Tube Tyre (₹60)</button>
-        <button type="button" class="mode-pill" data-mode="car">🚗 Car Tyre (₹70)</button>
+        <button type="button" class="mode-pill" data-mode="car">🚗 Car Tyre (₹100)</button>
       </div>
 
       <div class="hero-cta-row">
@@ -647,7 +647,7 @@
       <div class="rate-card glass" onclick="selectServiceMode('car', 70)">
         <span class="rate-tag tag-car">4-Wheeler</span>
         <h3>Car ka Puncture</h3>
-        <div class="rate-price">₹70 <small>/ puncture</small></div>
+        <div class="rate-price">₹100 <small>/ puncture</small></div>
         <p class="rate-desc">Sabhi cars aur SUVs ke tyre ka heavy-duty puncture repair aur accurate air pressure check.</p>
       </div>
 
@@ -692,7 +692,7 @@
           <select id="calc-tyre-type" class="form-control">
             <option value="50">Tubeless Tyre Puncture — ₹50</option>
             <option value="60">Tube Wala Tyre Puncture — ₹60</option>
-            <option value="70">Car ka Puncture — ₹70</option>
+            <option value="100">Car ka Puncture — ₹100</option>
           </select>
         </div>
 
@@ -730,7 +730,7 @@
           <select id="cust-vehicle" class="form-control">
             <option value="Tubeless Tyre (₹50)">Bike / Scooty — Tubeless Tyre (₹50)</option>
             <option value="Tube Wala Tyre (₹60)">Bike / Scooty — Tube Wala Tyre (₹60)</option>
-            <option value="Car Puncture (₹70)">Car / 4-Wheeler — Car Puncture (₹70)</option>
+            <option value="Car Puncture (₹100)">Car / 4-Wheeler — Car Puncture (₹100)</option>
           </select>
         </div>
 
@@ -752,7 +752,7 @@
     <!-- Footer -->
     <footer class="glass">
       <p><strong>Chand Puncture Wala (चाँद पंक्चर वाला)</strong> • Helpline: <strong>+91 79095 52950</strong></p>
-      <p style="margin-top:6px;">Tubeless ₹50 | Tube ₹60 | Car ₹70 | Door bulane par alag se kharcha</p>
+      <p style="margin-top:6px;">Tubeless ₹50 | Tube ₹60 | Car ₹100 | Door bulane par alag se kharcha</p>
     </footer>
   </div>
 
@@ -945,7 +945,7 @@
     document.querySelectorAll('.mode-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         const mode = btn.dataset.mode;
-        const rateMap = { tubeless: 50, tube: 60, car: 70 };
+        const rateMap = { tubeless: 50, tube: 60, car: 100 };
         window.selectServiceMode(mode, rateMap[mode] || 50);
       });
     });
