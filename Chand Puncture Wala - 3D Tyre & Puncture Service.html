@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Chand Puncture Wala | चाँद पंक्चर वाला - Fast 24x7 Tyre & Puncture Repair</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js Primary + Automatic Multi-CDN Fallback Loader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="window.__threePrimaryFailed=true"></script>
+    <script>
+        (function ensureThreeLoaded() {
+            if (typeof THREE !== 'undefined') return;
+            var cdns = [
+                'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+                'https://unpkg.com/three@0.128.0/build/three.min.js'
+            ];
+            function loadNext(idx) {
+                if (typeof THREE !== 'undefined' || idx >= cdns.length) return;
+                var s = document.createElement('script');
+                s.src = cdns[idx];
+                s.onload = function() {
+                    if (typeof window.bootAll3DScenes === 'function') {
+                        window.bootAll3DScenes();
+                    }
+                };
+                s.onerror = function() { loadNext(idx + 1); };
+                document.head.appendChild(s);
+            }
+            loadNext(0);
+        })();
+    </script>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    colors: {
+                        asphalt: '#090b10',
+                        carbon: '#11151f',
+                        amberGlow: '#ff7a00',
+                        cyanNeon: '#00e5ff',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Liquid Glassmorphism & Automotive Styling */
+        body {
+            background-color: #07090e;
+            color: #f8fafc;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 122, 0, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(0, 229, 255, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(255, 122, 0, 0.08) 0%, transparent 50%);
+        }
+
+        .glass-card {
+            background: rgba(17, 22, 34, 0.62);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: rgba(255, 122, 0, 0.45);
+            box-shadow: 0 20px 45px -12px rgba(255, 122, 0, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-nav {
+            background: rgba(9, 11, 16, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* 3D Canvas Container */
+        #tire-bg-wrapper {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        #tire-3d-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            opacity: 0.58;
+        }
+
+        .site-layer {
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (min-width: 768px) {
+            #tire-canvas-wrapper {
+                height: 460px;
+            }
+        }
+
+        #tire-canvas-wrapper:active {
+            cursor: grabbing;
+        }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff8c00, #ff4d00);
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 15px rgba(255, 122, 0, 0.8);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+        }
+
+        /* Subtle Pulse Ring */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 122, 0, 0.55); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 122, 0, 0); }
+        }
+        .pulse-btn {
+            animation: pulseGlow 2.4s infinite;
+        }
+
+        /* Toast Notification */
+        #toast-box {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Full-Screen Overlay Mode for 3D Shop Model */
+        #shop-viewer-container.is-fullscreen {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 9999 !important;
+        #stall-canvas-wrapper.is-fullscreen #stall-3d-canvas,
+        #shop-viewer-container.is-fullscreen #stall-canvas-wrapper {
+            flex: 1 1 auto !important;
+            height: 100% !important;
+        }
+
+        #stall-canvas-wrapper,
+        #stall-3d-canvas {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-orange-500 selection:text-white">
+
+    <!-- Full-Viewport Interactive 3D Tyre Background -->
+    <div id="tire-bg-wrapper" aria-hidden="true">
+        <canvas id="tire-3d-canvas"></canvas>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#07090e]/70 via-[#07090e]/45 to-[#07090e]/85 pointer-events-none"></div>
+    </div>
+
+    <div class="site-layer">
+    <!-- Top Navigation Bar -->
+    <header class="glass-nav sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2">
+            <!-- Brand Logo (Crescent Moon 'Chand' + Tyre + Spanner Emblem) -->
+            <a href="#" class="flex items-center gap-3.5 group">
+                <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-orange-500 via-amber-400 to-cyan-400 p-[2px] shadow-xl shadow-orange-500/30">
+                    <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(251,191,36,0.25),transparent_65%)]"></div>
+                        <!-- Custom Chand (Crescent Moon) + Tyre + Wrench SVG Logo -->
+                        <svg class="w-9 h-9 sm:w-10 sm:h-10 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 64 64" fill="none">
+                            <!-- Outer Golden Crescent Moon (Chand) -->
+                            <path d="M31 7C17.7452 7 7 17.7452 7 31C7 44.2548 17.7452 55 31 55C36.6 55 41.75 53.08 45.85 49.85C38.4 49.15 32.6 42.88 32.6 35.25C32.6 27.15 39.15 20.6 47.25 20.6C48.55 20.6 49.8 20.76 51 21.08C47.35 12.78 39.85 7 31 7Z" fill="url(#chandGoldGrad)"/>
+                            <!-- Star Sparkle near Chand -->
+                            <path d="M47 10L48.2 12.8L51 14L48.2 15.2L47 18L45.8 15.2L43 14L45.8 12.8L47 10Z" fill="#FDE68A"/>
+                            <!-- 3D Styled Tyre Ring Nested Inside Crescent -->
+                            <circle cx="42" cy="36" r="13" fill="#0F172A" stroke="#334155" stroke-width="4.5"/>
+                            <circle cx="42" cy="36" r="13" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+                            <!-- Alloy Rim & Hub -->
+                            <circle cx="42" cy="36" r="6.5" stroke="#F59E0B" stroke-width="2"/>
+                            <circle cx="42" cy="36" r="2.3" fill="#FF7A00"/>
+                            <!-- Crossed Mini Wrench / Spanner Motif -->
+                            <path d="M36 30L48 42M48 30L36 42" stroke="#E2E8F0" stroke-width="1.7" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="chandGoldGrad" x1="7" y1="7" x2="49" y2="55" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FDE047"/>
+                                    <stop offset="0.55" stop-color="#F59E0B"/>
+                                    <stop offset="1" stop-color="#EA580C"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-lg sm:text-2xl tracking-tight bg-gradient-to-r from-white via-amber-100 to-amber-300 bg-clip-text text-transparent">Chand Puncture Wala</span>
+                        <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full">Open Now</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-amber-400 font-bold tracking-wide">चाँद पंक्चर वाला • 3D Tyre &amp; Puncture Care</p>
+                </div>
+            </a>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2">
+                <a id="nav-call-btn" href="tel:+917909552950" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shadow-orange-500/30 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                    </svg>
+                    <span>+91 79095 52950</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Interactive 3D Tyre -->
+    <section class="relative pt-6 pb-12 sm:pt-10 sm:pb-16 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- Left Text Content -->
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/75 border border-white/15 text-xs sm:text-sm font-medium text-cyan-300 backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span>Bike • Scooty • Car • 📞 +91 79095 52950</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white drop-shadow">
+                    Tyre Puncture Ho Gaya? <br>
+                    <span class="bg-gradient-to-r from-orange-400 via-amber-300 to-cyan-300 bg-clip-text text-transparent">
+                        5 Minute Mein Pakka Ilaj!
+                    </span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-200 max-w-xl mx-auto lg:mx-0 leading-relaxed drop-shadow">
+                    <strong>Chand Puncture Wala</strong> — Tubeless, Tube aur Car ke sabhi punctures ka bharosemand aur tez kaam. Dukaan par fixed rate, aur agar aap kahin door phanse hain to <strong>on-spot service</strong> bhi uplabdh hai (door bulane ka alag se kharcha).
+                </p>
+
+                <!-- Quick CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                    <a href="#booking-section" class="pulse-btn w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-slate-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl shadow-orange-500/25 transition">
+                        <span>🚨 Mechanic Bulayein / Book</span>
+                    </a>
+                    <a href="#rate-card" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-950/75 hover:bg-slate-900 border border-white/15 text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 backdrop-blur-md transition">
+                        <span>📋 Rate List Dekhein</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Interactive 3D Background Tyre Mode Controller Card -->
+            <div class="lg:col-span-5">
+                <div id="tire-control-pad" class="glass-card rounded-3xl p-5 sm:p-6 border border-amber-500/30 space-y-4 cursor-grab active:cursor-grabbing">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                            3D Tyre Live View (Drag to Spin)
+                        </span>
+                        <span id="spec-price" class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-extrabold text-sm">₹50</span>
+                    </div>
+
+                    <div>
+                        <h3 id="spec-title" class="text-lg sm:text-xl font-extrabold text-white">Tubeless Radial Tyre</h3>
+                        <p id="spec-sub" class="text-xs text-slate-300 mt-0.5">Mushroom / Strip Seal • 5 Min Fix</p>
+                    </div>
+
+                    <!-- 3D Tyre Mode Switcher Buttons -->
+                    <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-950/80 border border-white/10">
+                        <button id="mode-tubeless" type="button" onclick="setTireMode('tubeless')" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition">
+                            Tubeless ₹50
+                        </button>
+                        <button id="mode-tube" type="button" onclick="setTireMode('tube')" class="px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition">
+                            Tube ₹60
+                        </button>
+                        <button id="mode-car" type="button" onclick="setTireMode('car')" class="px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition">
+                            Car ₹70
+                        </button>
+                    </div>
+
+                    <p class="text-[11px] text-slate-400 text-center">
+                        Background mein 3D wheel ko ghumane ke liye yahan ya screen par drag karein
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Rate Card Section -->
+    <section id="rate-card" class="py-8 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-2">
+                Fixed &amp; Transparent Rates
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                Chand Puncture Wala Rate List
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                Dukaan par aane par fixed rate — aur door bulane par distance ke hisab se alag kharcha.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Card 1: Tubeless Tyre -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 text-amber-300">Most Popular</span>
+                        <span class="text-2xl">🛵</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white">Tubeless Tyre Puncture</h3>
+                    <p class="text-xs text-slate-300">Bike, Scooty aur tubeless tyre ke liye instant seal aur air pressure check.</p>
+                </div>
+                <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                    <div>
+                        <span class="text-3xl font-extrabold text-amber-400">₹50</span>
+                        <span class="text-[11px] text-slate-400 block">Per Puncture</span>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Tubeless Tyre Puncture (₹50)', 50)" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition">
+                        Book ₹50
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2: Tube Wala Tyre -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/20 text-cyan-300">Hot Patch</span>
+                        <span class="text-2xl">🏍️</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white">Tube Wala Tyre Puncture</h3>
+                    <p class="text-xs text-slate-300">Tyre khol kar mazboot pakka patch aur tube check ke saath fitting.</p>
+                </div>
+                <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                    <div>
+                        <span class="text-3xl font-extrabold text-cyan-400">₹60</span>
+                        <span class="text-[11px] text-slate-400 block">Per Puncture</span>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Tube Wala Tyre Puncture (₹60)', 60)" class="px-3.5 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs transition">
+                        Book ₹60
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3: Car Ka Puncture -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-300">4-Wheeler</span>
+                        <span class="text-2xl">🚗</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white">Car Ka Puncture</h3>
+                    <p class="text-xs text-slate-300">Sabhi cars aur SUV ke tyres ke liye heavy-duty puncture repair.</p>
+                </div>
+                <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                    <div>
+                        <span class="text-3xl font-extrabold text-emerald-400">₹70</span>
+                        <span class="text-[11px] text-slate-400 block">Per Puncture</span>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Car Ka Puncture (₹70)', 70)" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs transition">
+                        Book ₹70
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 4: Door Bulane Wale Ka Alag Kharcha -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5 border border-orange-500/35">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-orange-500/20 text-orange-300">On-Call Visit</span>
+                        <span class="text-2xl">📍</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white">Door Bulane Ka Kharcha</h3>
+                    <p class="text-xs text-slate-300">Agar aap dukaan se door hain aur mechanic ko bulate hain to aane-jaane ka alag se kharcha lagega.</p>
+                </div>
+                <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                    <div>
+                        <span class="text-xl font-extrabold text-orange-400">Alag Kharcha</span>
+                        <span class="text-[11px] text-slate-400 block">Distance ke hisab se</span>
+                    </div>
+                    <a href="#booking-section" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition">
+                        Calculate ↓
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doorstep Fare Estimator & Emergency WhatsApp Booking Section -->
+    <section id="booking-section" class="py-12 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 border border-white/10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left: Interactive Distance & Cost Calculator -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-orange-500/20 text-orange-300 border border-orange-500/30 mb-2">
+                            Live Kharcha Calculator
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                            Door Bulane Ka Kharcha & Booking
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                            Apna tyre type aur dukaan se doori (distance) chunein aur turant total estimate dekhein.
+                        </p>
+                    </div>
+
+                    <!-- Step 1: Select Puncture Type -->
+                    <div class="space-y-2.5">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                            1. Tyre / Puncture Type Chunein:
+                        </label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <button type="button" onclick="setBookingService('Tubeless Tyre Puncture', 50, this)" class="service-opt active-service p-3 rounded-2xl border border-amber-500 bg-amber-500/15 text-left transition">
+                                <span class="block text-xs font-bold text-white">Tubeless</span>
+                                <span class="block text-lg font-extrabold text-amber-400">₹50</span>
+                            </button>
+                            <button type="button" onclick="setBookingService('Tube Wala Tyre Puncture', 60, this)" class="service-opt p-3 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-left transition">
+                                <span class="block text-xs font-bold text-white">Tube Tyre</span>
+                                <span class="block text-lg font-extrabold text-cyan-400">₹60</span>
+                            </button>
+                            <button type="button" onclick="setBookingService('Car Ka Puncture', 70, this)" class="service-opt p-3 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-left transition">
+                                <span class="block text-xs font-bold text-white">Car Tyre</span>
+                                <span class="block text-lg font-extrabold text-emerald-400">₹70</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Distance Slider (Door Bulane Ka Kharcha) -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/65 border border-white/10 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <label for="distance-slider" class="text-xs sm:text-sm font-bold text-white">
+                                2. Dukaan Se Doori (Distance):
+                            </label>
+                            <span id="distance-label" class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-extrabold text-xs sm:text-sm">
+                                0 km (Dukaan Par)
+                            </span>
+                        </div>
+
+                        <input id="distance-slider" type="range" min="0" max="15" step="1" value="0" oninput="updateFareEstimate()" class="w-full">
+
+                        <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+                            <span>0 km (At Shop)</span>
+                            <span>5 km</span>
+                            <span>10 km</span>
+                            <span>15 km</span>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs sm:text-sm">
+                            <span class="text-slate-300">Door Bulane Ka Extra Kharcha:</span>
+                            <span id="travel-fee-display" class="font-bold text-amber-400">₹0 (No Extra Charge)</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Estimated Bill Box -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-orange-500/20 via-amber-500/15 to-cyan-500/15 border border-amber-500/35 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider font-bold text-amber-300 block">Estimated Total Kharcha</span>
+                            <span id="bill-breakdown" class="text-xs text-slate-300">Puncture ₹50 + Doorstep ₹0</span>
+                        </div>
+                        <div class="text-right">
+                            <span id="total-cost-display" class="text-3xl sm:text-4xl font-extrabold text-white">₹50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Customer Location & Direct WhatsApp / Call Dispatch -->
+                <div class="lg:col-span-6 bg-slate-950/70 border border-white/10 rounded-3xl p-5 sm:p-7 space-y-4">
+                    <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <span>📲 Mechanic Ko Location Bhejein</span>
+                    </h3>
+                    <p class="text-xs text-slate-400">
+                        Apna naam aur location likhein ya GPS button dabayein — seedha WhatsApp par booking message taiyar ho jayega.
+                    </p>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Aapka Naam (Your Name)</label>
+                            <input id="cust-name" type="text" placeholder="Jaise: Rahul Sharma" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Gaadi Model / Number (Optional)</label>
+                            <input id="cust-vehicle" type="text" placeholder="Jaise: Activa / Swift / Splendor" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-semibold text-slate-300">Aapki Location / Landmark</label>
+                                <button type="button" onclick="detectGPSLocation()" id="gps-btn" class="text-xs font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+                                    <span>📍 Live GPS Location Lein</span>
+                                </button>
+                            </div>
+                            <textarea id="cust-location" rows="2" placeholder="Jaise: Main Market Chowk, Petrol Pump ke paas..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <button type="button" onclick="sendWhatsAppBooking()" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition">
+                            <span>💬 WhatsApp Par Book Karein</span>
+                        </button>
+                        <a id="form-call-btn" href="tel:+917909552950" class="w-full py-3.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                            <span>📞 Call +91 79095 52950</span>
+                        </a>
+                    </div>
+
+                    <p class="text-[11px] text-center text-slate-400">
+                        Shop Contact: <span id="display-shop-phone" class="text-amber-400 font-bold">+91 79095 52950</span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Dukaan ki Tasveer & Location Section (Street View Roadside Tent + Stacked Tyres + Google Maps) -->
+    <section id="shop-location" class="py-12 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 border border-white/10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+                <!-- Left: Clean Unobstructed 3D Shop Model Card -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 mb-1.5">
+                            3D Shop View
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                            Chand Puncture Wala Dukaan
+                        </h2>
+                    </div>
+
+                    <!-- Clean 3D Shop Model Container (Only Minimal Full Screen Button) -->
+                    <div id="shop-viewer-container" class="relative rounded-2xl overflow-hidden border border-white/15 bg-slate-950/90 shadow-2xl">
+                        <div id="stall-canvas-wrapper" class="relative w-full h-80 sm:h-[430px] bg-gradient-to-b from-sky-300 via-sky-200 to-stone-400 cursor-grab active:cursor-grabbing overflow-hidden">
+                            <canvas id="stall-3d-canvas" class="w-full h-full block"></canvas>
+
+                            <!-- Minimal Top-Right Full Screen Button -->
+                            <button id="stall-fullscreen-btn" type="button" onclick="toggleShopFullScreen()" class="absolute top-3 right-3 z-10 px-3 py-1.5 rounded-xl bg-slate-950/80 hover:bg-amber-500 text-white hover:text-slate-950 backdrop-blur-md border border-white/25 text-xs font-bold flex items-center gap-1.5 shadow-lg transition">
+                                <svg id="fs-expand-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                                </svg>
+                                <svg id="fs-compress-icon" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                                <span id="stall-fullscreen-label">Full Screen</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Shop Landmarks & Direct Google Maps Actions -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="p-5 rounded-2xl bg-slate-950/70 border border-white/10 space-y-3">
+                        <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                            <span>🏕️ Dukaan Ki Pehchan</span>
+                        </h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-400 font-bold">⛺</span>
+                                <span><strong>White &amp; Green Tent Setup:</strong> Sadak kinare safed aur hare tirpal wale tent ke neeche puncture repair aur hawa bharne ki suvidha.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-cyan-400 font-bold">🛞</span>
+                                <span><strong>Stacked Tyres Landmark:</strong> Dukaan ke bilkul saamne ek ke upar ek rakhe hue tyres se aap door se hi pehchan sakte hain.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-bold">🏪</span>
+                                <span><strong>Paved Roadside &amp; Neighbouring Stalls:</strong> Brick/paved sadak ke kinare, bagal mein chhota stall aur snacks/hangings, peeche ped aur imaratein.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-slate-950/80 to-cyan-500/15 border border-amber-500/30 space-y-3">
+                        <div class="text-xs font-bold uppercase tracking-wider text-amber-300">
+                            Google Maps Street View Pin
+                        </div>
+                        <p class="text-xs text-slate-300 break-all font-mono bg-slate-950/80 p-2.5 rounded-xl border border-white/10">
+                            https://maps.app.goo.gl/sa9pRsaSgKnxSGX46
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                            <a href="https://maps.app.goo.gl/sa9pRsaSgKnxSGX46" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm text-center transition">
+                                📍 Open in Google Maps
+                            </a>
+                            <button type="button" onclick="copyShopLocationLink()" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm text-center transition">
+                                🔗 Copy Link
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Visiting Card & Share Footer -->
+    <footer class="border-t border-white/10 bg-slate-950/90 py-10 px-4 sm:px-6 mt-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left space-y-1">
+                <h4 class="text-lg font-extrabold text-white">Chand Puncture Wala (चाँद पंक्चर वाला) • +91 79095 52950</h4>
+                <p class="text-xs text-slate-400">Tubeless ₹50 • Tube ₹60 • Car ₹70 • Doorstep Service Available (Extra Distance Charge)</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="copyShopCard()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 transition">
+                    📋 Copy Rate Card & Number
+                </button>
+                <button onclick="downloadWebsiteCopy()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-bold text-amber-300 transition">
+                    ⬇️ Save Website File
+                </button>
+            </div>
+        </div>
+    </footer>
+    </div><!-- End .site-layer -->
+
+    <!-- Custom Non-Blocking Toast Message Box -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none translate-y-4">
+        <div id="toast-content" class="px-5 py-3 rounded-2xl bg-slate-900 border border-amber-500/40 text-white text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2">
+            <span>✅</span>
+            <span id="toast-text">Notification</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic: Three.js 3D Wheel + Interactive Calculator + Booking -->
+    <script>
+        // ==========================================
+        // 1. STATE & SHOP CONFIGURATION
+        // ==========================================
+        const shopPhone = '917909552950';
+        const formattedShopPhone = '+91 79095 52950';
+        let selectedServiceName = 'Tubeless Tyre Puncture';
+        let selectedBasePrice = 50;
+        let currentDistanceKm = 0;
+
+        // Custom Toast Notification (Never use alert())
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-text');
+            text.textContent = message;
+            box.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 3200);
+        }
+
+        // Sync permanent shop phone links on page
+        function syncPhoneLinks() {
+            const cleanNum = shopPhone.replace(/\D/g, '');
+            const navBtn = document.getElementById('nav-call-btn');
+            const formBtn = document.getElementById('form-call-btn');
+            const phoneLabel = document.getElementById('display-shop-phone');
+
+            if (navBtn) navBtn.href = `tel:+${cleanNum}`;
+            if (formBtn) formBtn.href = `tel:+${cleanNum}`;
+            if (phoneLabel) phoneLabel.textContent = formattedShopPhone;
+        }
+
+        // ==========================================
+        // 2. BOOKING & FARE ESTIMATOR LOGIC
+        // ==========================================
+        function setBookingService(name, price, btnEl) {
+            selectedServiceName = name;
+            selectedBasePrice = price;
+
+            document.querySelectorAll('.service-opt').forEach(btn => {
+                btn.classList.remove('border-amber-500', 'bg-amber-500/15');
+                btn.classList.add('border-white/10', 'bg-white/5');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('border-white/10', 'bg-white/5');
+                btnEl.classList.add('border-amber-500', 'bg-amber-500/15');
+            }
+            updateFareEstimate();
+        }
+
+        function selectServiceAndScroll(label, price) {
+            const buttons = document.querySelectorAll('.service-opt');
+            let targetBtn = buttons[0];
+            if (price === 60) targetBtn = buttons[1];
+            if (price === 70) targetBtn = buttons[2];
+            setBookingService(label.split(' (')[0], price, targetBtn);
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateFareEstimate() {
+            const slider = document.getElementById('distance-slider');
+            currentDistanceKm = parseInt(slider.value, 10);
+
+            // Travel surcharge logic: ₹0 at shop, ₹20 base visit + ₹10/km beyond 1km
+            let extraTravelFee = 0;
+            if (currentDistanceKm > 0) {
+                extraTravelFee = 20 + (currentDistanceKm - 1) * 10;
+            }
+
+            const distLabel = document.getElementById('distance-label');
+            distLabel.textContent = currentDistanceKm === 0
+                ? '0 km (Dukaan Par)'
+                : `${currentDistanceKm} km (Doorstep Call)`;
+
+            const travelDisplay = document.getElementById('travel-fee-display');
+            travelDisplay.textContent = extraTravelFee === 0
+                ? '₹0 (No Extra Charge)'
+                : `+ ₹${extraTravelFee} (Alag se kharcha)`;
+
+            const total = selectedBasePrice + extraTravelFee;
+            document.getElementById('bill-breakdown').textContent =
+                `Puncture ₹${selectedBasePrice} + Doorstep ₹${extraTravelFee}`;
+            document.getElementById('total-cost-display').textContent = `₹${total}`;
+        }
+
+        function detectGPSLocation() {
+            const locField = document.getElementById('cust-location');
+            const gpsBtn = document.getElementById('gps-btn');
+
+            if (!navigator.geolocation) {
+                showToast('⚠️ Aapke browser mein GPS support nahi hai, address type karein.');
+                return;
+            }
+
+            gpsBtn.innerHTML = '<span>⏳ Location dhundh rahe hain...</span>';
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude.toFixed(6);
+                    const lng = pos.coords.longitude.toFixed(6);
+                    const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+                    locField.value = `Live GPS Pin: ${mapsLink}`;
+                    gpsBtn.innerHTML = '<span>✅ GPS Location Added</span>';
+                    showToast('📍 Live GPS location add ho gayi!');
+                },
+                () => {
+                    gpsBtn.innerHTML = '<span>📍 Live GPS Location Lein</span>';
+                    showToast('⚠️ GPS permission nahi mili, kripya landmark type karein.');
+                },
+                { timeout: 8000 }
+            );
+        }
+
+        function sendWhatsAppBooking() {
+            const name = document.getElementById('cust-name').value.trim() || 'Customer';
+            const vehicle = document.getElementById('cust-vehicle').value.trim() || 'Not specified';
+            const location = document.getElementById('cust-location').value.trim() || 'Shop Visit / Nearby';
+            const totalText = document.getElementById('total-cost-display').textContent;
+
+            const message =
+                `*Chand Puncture Wala - Puncture Service Request* 🛞\n\n` +
+                `👤 *Naam:* ${name}\n` +
+                `🛵 *Gaadi:* ${vehicle}\n` +
+                `🔧 *Service:* ${selectedServiceName} (₹${selectedBasePrice})\n` +
+                `📍 *Distance:* ${currentDistanceKm === 0 ? 'At Shop (0 km)' : currentDistanceKm + ' km Doorstep'}\n` +
+                `💰 *Estimated Total:* ${totalText}\n` +
+                `🗺️ *Customer Location:* ${location}\n` +
+                `🏪 *Shop Map:* https://maps.app.goo.gl/sa9pRsaSgKnxSGX46\n\n` +
+                `Kripya jaldi confirm karein!`;
+
+            const cleanNum = shopPhone.replace(/\D/g, '');
+            const waUrl = `https://wa.me/${cleanNum}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        function copyShopLocationLink() {
+            const mapUrl = 'https://maps.app.goo.gl/sa9pRsaSgKnxSGX46';
+            const tempArea = document.createElement('textarea');
+            tempArea.value = mapUrl;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+            showToast('📍 Chand Puncture Wala ka Google Maps link copy ho gaya!');
+        }
+
+        function copyShopCard() {
+            const cardText =
+                `Chand Puncture Wala (चाँद पंक्चर वाला)\n` +
+                `• Tubeless Tyre Puncture: ₹50\n` +
+                `• Tube Wala Tyre Puncture: ₹60\n` +
+                `• Car Ka Puncture: ₹70\n` +
+                `• Door Bulane Par: Distance ke hisab se alag kharcha\n` +
+                `• Shop Location: https://maps.app.goo.gl/sa9pRsaSgKnxSGX46\n` +
+                `Call / WhatsApp: ${formattedShopPhone}`;
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = cardText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+            showToast('📋 Shop Rate Card & Number clipboard par copy ho gaya!');
+        }
+
+        function downloadWebsiteCopy() {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Chand-Puncture-Wala.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('⬇️ Website file download ho rahi hai!');
+        }
+
+        // ==========================================
+        // 3. THREE.JS INTERACTIVE 3D WHEEL & TYRE
+        // ==========================================
+        let scene, camera, renderer, wheelGroup, tireMesh, rimRingMesh, glowLight;
+        let tireInitialized = false;
+        let tireAnimStarted = false;
+        let isDragging = false;
+        let prevPointer = { x: 0, y: 0 };
+        let targetRotation = { x: 0.25, y: -0.45 };
+        let autoSpin = true;
+
+        const tireSpecs = {
+            tubeless: {
+                title: 'Tubeless Radial Tyre',
+                sub: 'Mushroom / Strip Seal • 5 Min Fix',
+                price: '₹50',
+                accentColor: 0xff7a00,
+                scaleX: 1.0,
+                scaleYZ: 1.0
+            },
+            tube: {
+                title: 'Tube Wala Tyre (Heavy Duty)',
+                sub: 'Hot Patch Vulcanizing • Full Air Check',
+                price: '₹60',
+                accentColor: 0x00e5ff,
+                scaleX: 0.85,
+                scaleYZ: 1.05
+            },
+            car: {
+                title: 'Car Wide Radial Tyre',
+                sub: '4-Wheeler Puncture & PSI Balance',
+                price: '₹70',
+                accentColor: 0x10b981,
+                scaleX: 1.38,
+                scaleYZ: 1.08
+            }
+        };
+
+        function init3DTire() {
+            if (tireInitialized) return;
+            const wrapper = document.getElementById('tire-bg-wrapper');
+            const canvas = document.getElementById('tire-3d-canvas');
+            const controlPad = document.getElementById('tire-control-pad');
+            if (!wrapper || !canvas || typeof THREE === 'undefined') return;
+
+            try {
+                scene = new THREE.Scene();
+
+                const width = Math.max(window.innerWidth, 320);
+                const height = Math.max(window.innerHeight, 320);
+                camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+                camera.position.set(0, 0.1, 6.4);
+
+                renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+                renderer.setSize(width, height);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+                canvas.addEventListener('webglcontextlost', (e) => {
+                    e.preventDefault();
+                }, false);
+
+                // Studio Automotive Lighting
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+                scene.add(ambientLight);
+
+                const keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
+                keyLight.position.set(5, 6, 7);
+                scene.add(keyLight);
+
+                const rimBackLight = new THREE.DirectionalLight(0x00e5ff, 1.15);
+                rimBackLight.position.set(-6, -3, -4);
+                scene.add(rimBackLight);
+
+                glowLight = new THREE.PointLight(0xff7a00, 1.9, 12);
+                glowLight.position.set(2.5, 2, 3.5);
+                scene.add(glowLight);
+
+                // Build Procedural 3D Wheel Group
+                wheelGroup = new THREE.Group();
+
+                // 1. Rubber Tire Body (Torus)
+                const tireGeo = new THREE.TorusGeometry(1.75, 0.62, 28, 64);
+                const tireMat = new THREE.MeshStandardMaterial({
+                    color: 0x161920,
+                    roughness: 0.78,
+                    metalness: 0.15
+                });
+                tireMesh = new THREE.Mesh(tireGeo, tireMat);
+                wheelGroup.add(tireMesh);
+
+                // 2. 3D Tread Blocks around the Tire Circumference
+                const treadCount = 36;
+                const treadGeo = new THREE.BoxGeometry(0.18, 0.12, 0.85);
+                const treadMat = new THREE.MeshStandardMaterial({
+                    color: 0x101318,
+                    roughness: 0.85,
+                    metalness: 0.1
+                });
+                for (let i = 0; i < treadCount; i++) {
+                    const angle = (i / treadCount) * Math.PI * 2;
+                    const tread = new THREE.Mesh(treadGeo, treadMat);
+                    const radius = 2.34;
+                    tread.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 0);
+                    tread.rotation.z = angle + Math.PI / 2;
+                    wheelGroup.add(tread);
+                }
+
+                // 3. Metallic Alloy Rim Barrel
+                const rimGeo = new THREE.CylinderGeometry(1.22, 1.22, 0.78, 36, 1, true);
+                rimGeo.rotateX(Math.PI / 2);
+                const rimMat = new THREE.MeshStandardMaterial({
+                    color: 0xd1d5db,
+                    roughness: 0.25,
+                    metalness: 0.88,
+                    side: THREE.DoubleSide
+                });
+                const rimMesh = new THREE.Mesh(rimGeo, rimMat);
+                wheelGroup.add(rimMesh);
+
+                // 4. Neon Accent Lip Ring on Rim
+                const lipGeo = new THREE.TorusGeometry(1.22, 0.035, 16, 48);
+                const lipMat = new THREE.MeshStandardMaterial({
+                    color: 0xff7a00,
+                    emissive: 0xff5500,
+                    emissiveIntensity: 0.75,
+                    roughness: 0.2
+                });
+                rimRingMesh = new THREE.Mesh(lipGeo, lipMat);
+                rimRingMesh.position.z = 0.38;
+                wheelGroup.add(rimRingMesh);
+
+                const lipBack = rimRingMesh.clone();
+                lipBack.position.z = -0.38;
+                wheelGroup.add(lipBack);
+
+                // 5. Twin-5 Sport Alloy Spokes
+                const spokeGeo = new THREE.BoxGeometry(0.14, 2.3, 0.12);
+                const spokeMat = new THREE.MeshStandardMaterial({
+                    color: 0x9ca3af,
+                    roughness: 0.28,
+                    metalness: 0.85
+                });
+                for (let s = 0; s < 5; s++) {
+                    const spoke = new THREE.Mesh(spokeGeo, spokeMat);
+                    spoke.rotation.z = (s / 5) * Math.PI;
+                    spoke.position.z = 0.15;
+                    wheelGroup.add(spoke);
+                }
+
+                // 6. Center Hub & Brake Disc
+                const discGeo = new THREE.CylinderGeometry(0.95, 0.95, 0.08, 32);
+                discGeo.rotateX(Math.PI / 2);
+                const discMat = new THREE.MeshStandardMaterial({
+                    color: 0x475569,
+                    roughness: 0.4,
+                    metalness: 0.8
+                });
+                const discMesh = new THREE.Mesh(discGeo, discMat);
+                wheelGroup.add(discMesh);
+
+                const hubGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.42, 24);
+                hubGeo.rotateX(Math.PI / 2);
+                const hubMat = new THREE.MeshStandardMaterial({
+                    color: 0xff7a00,
+                    roughness: 0.3,
+                    metalness: 0.7
+                });
+                const hubMesh = new THREE.Mesh(hubGeo, hubMat);
+                wheelGroup.add(hubMesh);
+
+                // Position 3D Wheel slightly right on desktop, centered on mobile
+                wheelGroup.position.set(window.innerWidth >= 1024 ? 1.65 : 0, 0.15, 0);
+                wheelGroup.rotation.set(targetRotation.x, targetRotation.y, 0);
+                scene.add(wheelGroup);
+
+                // Mouse & Touch Drag Controls
+                const onPointerDown = (clientX, clientY) => {
+                    isDragging = true;
+                    autoSpin = false;
+                    prevPointer = { x: clientX, y: clientY };
+                };
+
+                const onPointerMove = (clientX, clientY) => {
+                    if (!isDragging) return;
+                    const dx = clientX - prevPointer.x;
+                    const dy = clientY - prevPointer.y;
+                    targetRotation.y += dx * 0.012;
+                    targetRotation.x += dy * 0.012;
+                    targetRotation.x = Math.max(-1.1, Math.min(1.1, targetRotation.x));
+                    prevPointer = { x: clientX, y: clientY };
+                };
+
+                const onPointerUp = () => {
+                    isDragging = false;
+                    setTimeout(() => { autoSpin = true; }, 1800);
+                };
+
+                const dragTarget = controlPad || document.body;
+                dragTarget.addEventListener('mousedown', (e) => onPointerDown(e.clientX, e.clientY));
+                window.addEventListener('mousemove', (e) => onPointerMove(e.clientX, e.clientY));
+                window.addEventListener('mouseup', onPointerUp);
+
+                dragTarget.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) {
+                        onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: true });
+
+                window.addEventListener('touchmove', (e) => {
+                    if (e.touches.length === 1 && isDragging) {
+                        onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: true });
+
+                window.addEventListener('touchend', onPointerUp);
+
+                window.addEventListener('resize', () => {
+                    if (!renderer || !camera) return;
+                    const w = Math.max(window.innerWidth, 320);
+                    const h = Math.max(window.innerHeight, 320);
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(w, h);
+                    if (wheelGroup) {
+                        wheelGroup.position.x = w >= 1024 ? 1.65 : 0;
+                    }
+                });
+
+                tireInitialized = true;
+            } catch (err) {
+                console.error('3D Tire init error:', err);
+            }
+        }
+
+        // Switch 3D Tire Visuals when clicking Tubeless / Tube / Car
+        function setTireMode(mode) {
+            const spec = tireSpecs[mode];
+            if (!spec) return;
+
+            document.getElementById('spec-title').textContent = spec.title;
+            document.getElementById('spec-sub').textContent = spec.sub;
+            document.getElementById('spec-price').textContent = spec.price;
+
+            ['tubeless', 'tube', 'car'].forEach(m => {
+                const btn = document.getElementById(`mode-${m}`);
+                if (m === mode) {
+                    btn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition';
+                } else {
+                    btn.className = 'px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition';
+                }
+            });
+
+            if (wheelGroup) {
+                wheelGroup.scale.set(spec.scaleYZ, spec.scaleYZ, spec.scaleX);
+                if (glowLight) glowLight.color.setHex(spec.accentColor);
+                if (rimRingMesh) {
+                    rimRingMesh.material.color.setHex(spec.accentColor);
+                    rimRingMesh.material.emissive.setHex(spec.accentColor);
+                }
+                targetRotation.y += 1.4;
+            }
+        }
+
+        function animate3D() {
+            tireAnimStarted = true;
+            requestAnimationFrame(animate3D);
+            if (wheelGroup) {
+                if (autoSpin) {
+                    targetRotation.y += 0.008;
+                }
+                wheelGroup.rotation.x += (targetRotation.x - wheelGroup.rotation.x) * 0.1;
+                wheelGroup.rotation.y += (targetRotation.y - wheelGroup.rotation.y) * 0.1;
+                wheelGroup.rotation.z -= 0.012;
+            }
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
+        }
+
+        // ==========================================
+        // 4. THREE.JS 3D ROADSIDE STALL DIORAMA (PHOTO 3D MODEL)
+        // ==========================================
+        let stallScene, stallCamera, stallRenderer, stallGroup;
+        let stallInitialized = false;
+        let stallAnimStarted = false;
+        let stallDragging = false;
+        let stallAutoRotate = true;
+        let stallPrev = { x: 0, y: 0 };
+        let stallPinchDist = 0;
+        let stallTargetRot = { x: 0.18, y: -0.18 };
+        let stallTargetZoom = 9.2;
+        let isShopFullScreen = false;
+
+        function resizeStallCanvas() {
+            const wrapper = document.getElementById('stall-canvas-wrapper');
+            if (!wrapper || !stallRenderer || !stallCamera) return;
+            const rect = wrapper.getBoundingClientRect();
+            const nw = isShopFullScreen ? window.innerWidth : Math.max(Math.round(rect.width), 300);
+            const nh = isShopFullScreen ? window.innerHeight : Math.max(Math.round(rect.height), 320);
+            stallCamera.aspect = nw / nh;
+            stallCamera.updateProjectionMatrix();
+            stallRenderer.setSize(nw, nh);
+        }
+
+        function updateFullScreenUIState(active) {
+            isShopFullScreen = active;
+            const container = document.getElementById('shop-viewer-container');
+            const label = document.getElementById('stall-fullscreen-label');
+            const expandIcon = document.getElementById('fs-expand-icon');
+            const compressIcon = document.getElementById('fs-compress-icon');
+
+            if (container) {
+                container.classList.toggle('is-fullscreen', active);
+            }
+            if (label) {
+                label.textContent = active ? 'Exit Full Screen' : 'Full Screen';
+            }
+            if (expandIcon && compressIcon) {
+                expandIcon.classList.toggle('hidden', active);
+                compressIcon.classList.toggle('hidden', !active);
+            }
+            document.body.style.overflow = active ? 'hidden' : '';
+            requestAnimationFrame(resizeStallCanvas);
+            setTimeout(resizeStallCanvas, 120);
+        }
+
+        function toggleShopFullScreen() {
+            const container = document.getElementById('shop-viewer-container');
+            if (!container) return;
+
+            if (!isShopFullScreen) {
+                updateFullScreenUIState(true);
+                if (container.requestFullscreen) {
+                    container.requestFullscreen().catch(() => {});
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                }
+            } else {
+                updateFullScreenUIState(false);
+                if (document.fullscreenElement || document.webkitFullscreenElement) {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen().catch(() => {});
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    }
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement && isShopFullScreen) {
+                updateFullScreenUIState(false);
+            }
+            resizeStallCanvas();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isShopFullScreen) {
+                toggleShopFullScreen();
+            }
+        });
+
+        // Procedural Signboard Texture for "CHAND PUNCTURE WALA"
+        function createSignboardTexture() {
+            const c = document.createElement('canvas');
+            c.width = 512;
+            c.height = 256;
+            const ctx = c.getContext('2d');
+
+            // Bright yellow & red roadside shop board like photo
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(0, 0, 512, 256);
+
+            ctx.fillStyle = '#dc2626';
+            ctx.fillRect(14, 14, 484, 72);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 34px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('CHAND PUNCTURE WALA', 256, 62);
+
+            ctx.fillStyle = '#111827';
+            ctx.font = 'bold 28px sans-serif';
+            ctx.fillText('TUBELESS ₹50 • TUBE ₹60', 256, 134);
+
+            ctx.fillStyle = '#b91c1c';
+            ctx.font = 'bold 28px sans-serif';
+            ctx.fillText('CAR PUNCTURE ₹70 • AIR', 256, 180);
+
+            ctx.fillStyle = '#065f46';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.fillText('24x7 FAST REPAIR & ON-SPOT', 256, 224);
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        // Procedural Brick/Paved Road Texture matching Street View photo
+        function createRoadGroundTexture() {
+            const c = document.createElement('canvas');
+            c.width = 512;
+            c.height = 512;
+            const ctx = c.getContext('2d');
+
+            // Warm sandy brown earth & brick roadside ground
+            ctx.fillStyle = '#8b7762';
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Subtle interlocking brick pattern on left side
+            ctx.strokeStyle = 'rgba(62, 48, 36, 0.35)';
+            ctx.lineWidth = 2;
+            for (let y = 0; y < 512; y += 24) {
+                for (let x = 0; x < 280; x += 44) {
+                    const offsetX = (y / 24) % 2 === 0 ? 0 : 22;
+                    ctx.strokeRect(x + offsetX, y, 42, 22);
+                }
+            }
+
+            // Smooth tarmac/Street View patch on foreground
+            ctx.fillStyle = '#7c6c59';
+            ctx.fillRect(0, 320, 512, 192);
+
+            // Granular dust & pebbles
+            for (let i = 0; i < 900; i++) {
+                ctx.fillStyle = i % 2 === 0 ? 'rgba(45,35,25,0.22)' : 'rgba(225,210,190,0.18)';
+                ctx.fillRect(Math.random() * 512, Math.random() * 512, 3, 3);
+            }
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        function init3DStall() {
+            if (stallInitialized) return;
+            const wrapper = document.getElementById('stall-canvas-wrapper');
+            const canvas = document.getElementById('stall-3d-canvas');
+            if (!wrapper || !canvas || typeof THREE === 'undefined') return;
+
+            try {
+                stallScene = new THREE.Scene();
+                stallScene.background = new THREE.Color(0x9ec5e8);
+                stallScene.fog = new THREE.FogExp2(0xb8d4eb, 0.022);
+
+                const rect = wrapper.getBoundingClientRect();
+                const w = Math.max(Math.round(rect.width), 320);
+                const h = Math.max(Math.round(rect.height), 320);
+
+                stallCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 120);
+                stallCamera.position.set(0, 2.7, stallTargetZoom);
+                stallCamera.lookAt(0, 1.1, 0);
+
+                stallRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+                stallRenderer.setSize(w, h);
+                stallRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                stallRenderer.shadowMap.enabled = true;
+                stallRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+                canvas.addEventListener('webglcontextlost', (e) => {
+                    e.preventDefault();
+                }, false);
+
+                // Bright Indian Daytime Sunlight + Sky Hemisphere Lighting
+                const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x78644f, 0.95);
+                stallScene.add(hemiLight);
+
+                const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.45);
+                sunLight.position.set(8, 13, 9);
+                sunLight.castShadow = true;
+                sunLight.shadow.mapSize.width = 1024;
+                sunLight.shadow.mapSize.height = 1024;
+                stallScene.add(sunLight);
+
+                const fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.45);
+                fillLight.position.set(-7, 5, -5);
+                stallScene.add(fillLight);
+
+                stallGroup = new THREE.Group();
+
+                // 1. Roadside Earth & Paved Ground
+                const groundGeo = new THREE.PlaneGeometry(24, 18);
+                const groundMat = new THREE.MeshStandardMaterial({
+                    map: createRoadGroundTexture(),
+                    roughness: 0.92
+                });
+                const groundMesh = new THREE.Mesh(groundGeo, groundMat);
+                groundMesh.rotation.x = -Math.PI / 2;
+                groundMesh.receiveShadow = true;
+                stallGroup.add(groundMesh);
+
+                // 2. White & Green-Peaked Tarpaulin Canopy Tent on Bamboo Poles (Center Landmark)
+                const bambooMat = new THREE.MeshStandardMaterial({ color: 0x8c6239, roughness: 0.85 });
+                const polePositions = [
+                    [-2.35, 1.45, 1.15],
+                    [0.05, 1.55, 1.25],
+                    [2.45, 1.45, 1.1],
+                    [-2.35, 1.55, -1.25],
+                    [0.05, 1.65, -1.25],
+                    [2.45, 1.55, -1.25]
+                ];
+                polePositions.forEach(([px, py, pz]) => {
+                    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, py * 2, 10), bambooMat);
+                    pole.position.set(px, py, pz);
+                    pole.castShadow = true;
+                    stallGroup.add(pole);
+                });
+
+                // Main White Tarpaulin Pyramid Roof
+                const whiteTarpMat = new THREE.MeshStandardMaterial({
+                    color: 0xf4f1ea,
+                    roughness: 0.78,
+                    side: THREE.DoubleSide
+                });
+                const mainRoof = new THREE.Mesh(new THREE.ConeGeometry(2.35, 1.15, 4), whiteTarpMat);
+                mainRoof.position.set(0.35, 3.05, 0.0);
+                mainRoof.rotation.y = Math.PI / 4;
+                mainRoof.scale.set(1.15, 1, 0.92);
+                mainRoof.castShadow = true;
+                stallGroup.add(mainRoof);
+
+                // Green Top Finial on White Tent
+                const greenFinial = new THREE.Mesh(
+                    new THREE.ConeGeometry(0.16, 0.28, 8),
+                    new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.6 })
+                );
+                greenFinial.position.set(0.35, 3.68, 0.0);
+                stallGroup.add(greenFinial);
+
+                // Left Green-Peaked Canopy Wing (just like the photo!)
+                const greenTarpMat = new THREE.MeshStandardMaterial({
+                    color: 0x166534,
+                    roughness: 0.78,
+                    side: THREE.DoubleSide
+                });
+                const leftGreenRoof = new THREE.Mesh(new THREE.ConeGeometry(1.45, 0.95, 4), greenTarpMat);
+                leftGreenRoof.position.set(-1.65, 3.1, -0.15);
+                leftGreenRoof.rotation.y = Math.PI / 4;
+                leftGreenRoof.castShadow = true;
+                stallGroup.add(leftGreenRoof);
+
+                // Cream Tarpaulin Valance Drape under left wing
+                const drapeMesh = new THREE.Mesh(
+                    new THREE.BoxGeometry(2.1, 0.48, 0.08),
+                    new THREE.MeshStandardMaterial({ color: 0xe7dfc8, roughness: 0.85 })
+                );
+                drapeMesh.position.set(-1.45, 2.58, 1.05);
+                drapeMesh.rotation.z = -0.05;
+                stallGroup.add(drapeMesh);
+
+                // 3. Central Stack of 6 Black Tyres in Front + Roadside Rocks (Iconic Photo Feature)
+                const rubberMat = new THREE.MeshStandardMaterial({ color: 0x1a1c20, roughness: 0.85, metalness: 0.08 });
+                for (let t = 0; t < 6; t++) {
+                    const outerR = t < 2 ? 0.56 : 0.46;
+                    const tubeR = t < 2 ? 0.16 : 0.14;
+                    const tyre = new THREE.Mesh(new THREE.TorusGeometry(outerR, tubeR, 14, 28), rubberMat);
+                    tyre.rotation.x = Math.PI / 2;
+                    tyre.position.set(-0.25 + (t % 2) * 0.02, 0.15 + t * 0.25, 1.55);
+                    tyre.castShadow = true;
+                    tyre.receiveShadow = true;
+                    stallGroup.add(tyre);
+                }
+
+                // Roadside Stones / Rocks beside Tyre Stack
+                const rockMat = new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.95 });
+                const rock1 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 0), rockMat);
+                rock1.position.set(0.55, 0.2, 1.65);
+                rock1.scale.set(1.2, 0.85, 1.0);
+                rock1.castShadow = true;
+                stallGroup.add(rock1);
+
+                const rock2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22, 0), rockMat);
+                rock2.position.set(0.85, 0.16, 1.45);
+                rock2.castShadow = true;
+                stallGroup.add(rock2);
+
+                // 4. Air Compressor Tank, Yellow Air Hose & Blue Plastic Tool Crate
+                const compTank = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.26, 0.26, 0.85, 16),
+                    new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.45, metalness: 0.5 })
+                );
+                compTank.rotation.z = Math.PI / 2;
+                compTank.position.set(-1.55, 0.32, 0.55);
+                compTank.castShadow = true;
+                stallGroup.add(compTank);
+
+                // Yellow Coiled Air Hose on Ground
+                const hose = new THREE.Mesh(
+                    new THREE.TorusGeometry(0.32, 0.03, 8, 24),
+                    new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.4 })
+                );
+                hose.rotation.x = Math.PI / 2;
+                hose.position.set(-2.35, 0.04, 1.45);
+                stallGroup.add(hose);
+
+                // Blue Plastic Tool Crate
+                const blueCrate = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.55, 0.26, 0.38),
+                    new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.55 })
+                );
+                blueCrate.position.set(-1.25, 0.13, 0.95);
+                blueCrate.castShadow = true;
+                stallGroup.add(blueCrate);
+
+                // 5. Vertical Tyre Rack Inside Tent + Wooden Counter Bench
+                for (let r = 0; r < 5; r++) {
+                    const rackTyre = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.12, 12, 24), rubberMat);
+                    rackTyre.rotation.y = Math.PI / 2;
+                    rackTyre.position.set(-1.35 + r * 0.22, 1.25, -0.35);
+                    stallGroup.add(rackTyre);
+                }
+
+                const woodenBench = new THREE.Mesh(
+                    new THREE.BoxGeometry(2.5, 0.75, 0.85),
+                    new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.88 })
+                );
+                woodenBench.position.set(0.65, 0.38, -0.35);
+                woodenBench.castShadow = true;
+                stallGroup.add(woodenBench);
+
+                // 6. Left Kiosk Booth with Red & Yellow Rate Signboard + Parked Bike
+                const leftKiosk = new THREE.Mesh(
+                    new THREE.BoxGeometry(1.5, 2.2, 1.4),
+                    new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.7 })
+                );
+                leftKiosk.position.set(-3.45, 1.1, 0.15);
+                leftKiosk.castShadow = true;
+                stallGroup.add(leftKiosk);
+
+                const signBoard = new THREE.Mesh(
+                    new THREE.PlaneGeometry(1.38, 0.92),
+                    new THREE.MeshStandardMaterial({ map: createSignboardTexture(), roughness: 0.45 })
+                );
+                signBoard.position.set(-3.45, 1.15, 0.87);
+                stallGroup.add(signBoard);
+
+                // Parked Red/Black Bike near Left Kiosk
+                const bikeGroup = new THREE.Group();
+                const bWheel1 = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.08, 10, 20), rubberMat);
+                bWheel1.position.set(-0.42, 0.28, 0);
+                const bWheel2 = bWheel1.clone();
+                bWheel2.position.set(0.42, 0.28, 0);
+                const bikeTank = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.68, 0.26, 0.22),
+                    new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.35, metalness: 0.5 })
+                );
+                bikeTank.position.set(0, 0.62, 0);
+                bikeGroup.add(bWheel1, bWheel2, bikeTank);
+                bikeGroup.position.set(-4.55, 0, 0.65);
+                bikeGroup.rotation.y = 0.45;
+                stallGroup.add(bikeGroup);
+
+                // 7. Right White Scooty Parked in Front (matching photo right side)
+                const scootyGroup = new THREE.Group();
+                const sWheel1 = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.08, 10, 20), rubberMat);
+                sWheel1.position.set(-0.45, 0.24, 0);
+                const sWheel2 = sWheel1.clone();
+                sWheel2.position.set(0.45, 0.24, 0);
+                const whiteBodyMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3, metalness: 0.2 });
+                const sBody = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.36, 0.34), whiteBodyMat);
+                sBody.position.set(0, 0.48, 0);
+                const sSeat = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.12, 0.32), rubberMat);
+                sSeat.position.set(-0.1, 0.7, 0);
+                const sHandle = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.48, 0.46), whiteBodyMat);
+                sHandle.position.set(0.4, 0.85, 0);
+                scootyGroup.add(sWheel1, sWheel2, sBody, sSeat, sHandle);
+                scootyGroup.position.set(2.95, 0, 1.55);
+                scootyGroup.rotation.y = -0.35;
+                stallGroup.add(scootyGroup);
+
+                // 8. Adjacent Right Snack Stall with Colorful Hanging Packets
+                const snackStall = new THREE.Mesh(
+                    new THREE.BoxGeometry(2.3, 2.0, 1.5),
+                    new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.85 })
+                );
+                snackStall.position.set(4.15, 1.0, -0.1);
+                stallGroup.add(snackStall);
+
+                const snackRoof = new THREE.Mesh(
+                    new THREE.BoxGeometry(2.65, 0.12, 1.9),
+                    new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.6 })
+                );
+                snackRoof.position.set(4.15, 2.08, 0.05);
+                snackRoof.rotation.z = -0.06;
+                stallGroup.add(snackRoof);
+
+                const packetColors = [0xef4444, 0xfacc15, 0x22c55e, 0xf97316, 0x3b82f6];
+                for (let col = 0; col < 5; col++) {
+                    for (let row = 0; row < 4; row++) {
+                        const pkt = new THREE.Mesh(
+                            new THREE.BoxGeometry(0.14, 0.2, 0.04),
+                            new THREE.MeshStandardMaterial({ color: packetColors[(col + row) % packetColors.length] })
+                        );
+                        pkt.position.set(3.05 + col * 0.22, 1.75 - row * 0.24, 0.88);
+                        stallGroup.add(pkt);
+                    }
+                }
+
+                // 9. Background Lush Green Trees, Utility Poles with Wires & Buildings
+                const foliageMat = new THREE.MeshStandardMaterial({ color: 0x3f6212, roughness: 0.88 });
+                const lightFoliageMat = new THREE.MeshStandardMaterial({ color: 0x4d7c0f, roughness: 0.85 });
+                const treeCoords = [
+                    [-4.6, 3.2, -2.8, 1.85],
+                    [-2.2, 2.9, -3.1, 1.65],
+                    [0.2, 2.8, -3.2, 1.7],
+                    [2.8, 3.0, -3.0, 1.6],
+                    [5.0, 3.1, -2.7, 1.75]
+                ];
+                treeCoords.forEach(([tx, ty, tz, tr], idx) => {
+                    const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(tr, 1), idx % 2 === 0 ? foliageMat : lightFoliageMat);
+                    crown.position.set(tx, ty, tz);
+                    stallGroup.add(crown);
+                });
+
+                // Utility Poles & Overhead Wires
+                const utilityPoleMat = new THREE.MeshStandardMaterial({ color: 0x57412d, roughness: 0.9 });
+                [-1.8, 1.35].forEach((ux) => {
+                    const uPole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 6.2, 10), utilityPoleMat);
+                    uPole.position.set(ux, 3.1, -1.65);
+                    stallGroup.add(uPole);
+                });
+
+                const wireMat = new THREE.LineBasicMaterial({ color: 0x1f2937 });
+                [5.4, 5.75].forEach((wy) => {
+                    const pts = [
+                        new THREE.Vector3(-6, wy, -1.65),
+                        new THREE.Vector3(-1.8, wy - 0.15, -1.65),
+                        new THREE.Vector3(1.35, wy - 0.1, -1.65),
+                        new THREE.Vector3(6, wy + 0.05, -1.65)
+                    ];
+                    const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+                    stallGroup.add(new THREE.Line(lineGeo, wireMat));
+                });
+
+                // Distant White & Terracotta Building (matching top-right of photo)
+                const bldgMain = new THREE.Mesh(
+                    new THREE.BoxGeometry(1.6, 2.5, 1.2),
+                    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.75 })
+                );
+                bldgMain.position.set(2.1, 3.3, -4.6);
+                stallGroup.add(bldgMain);
+
+                const bldgAccent = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.75, 2.2, 1.24),
+                    new THREE.MeshStandardMaterial({ color: 0xc2410c, roughness: 0.75 })
+                );
+                bldgAccent.position.set(2.85, 3.15, -4.6);
+                stallGroup.add(bldgAccent);
+
+                // 10. Foreground Street View White Navigation Chevron Arrows (matching bottom of photo)
+                const chevronMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc, side: THREE.DoubleSide });
+                function makeChevron(x, z, rotY) {
+                    const grp = new THREE.Group();
+                    const arm1 = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.03, 0.2), chevronMat);
+                    arm1.position.set(-0.2, 0, -0.18);
+                    arm1.rotation.y = 0.65;
+                    const arm2 = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.03, 0.2), chevronMat);
+                    arm2.position.set(0.2, 0, -0.18);
+                    arm2.rotation.y = -0.65;
+                    grp.add(arm1, arm2);
+                    grp.position.set(x, 0.03, z);
+                    grp.rotation.y = rotY;
+                    return grp;
+                }
+                stallGroup.add(makeChevron(-1.85, 3.85, 0.75));
+                stallGroup.add(makeChevron(1.95, 3.35, -0.75));
+
+                stallGroup.rotation.set(stallTargetRot.x, stallTargetRot.y, 0);
+                stallScene.add(stallGroup);
+
+                // Interactive Pointer, Touch Drag & Pinch-to-Zoom on Stall Canvas
+                const onStallDown = (x, y) => {
+                    stallDragging = true;
+                    stallAutoRotate = false;
+                    stallPrev = { x, y };
+                };
+
+                const onStallMove = (x, y) => {
+                    if (!stallDragging) return;
+                    const dx = x - stallPrev.x;
+                    const dy = y - stallPrev.y;
+                    stallTargetRot.y += dx * 0.011;
+                    stallTargetRot.x += dy * 0.008;
+                    stallTargetRot.x = Math.max(-0.12, Math.min(0.62, stallTargetRot.x));
+                    stallPrev = { x, y };
+                };
+
+                const onStallUp = () => {
+                    stallDragging = false;
+                    stallPinchDist = 0;
+                    setTimeout(() => { stallAutoRotate = true; }, 2200);
+                };
+
+                canvas.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    onStallDown(e.clientX, e.clientY);
+                });
+                window.addEventListener('mousemove', (e) => onStallMove(e.clientX, e.clientY));
+                window.addEventListener('mouseup', onStallUp);
+
+                canvas.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    stallTargetZoom += e.deltaY * 0.005;
+                    stallTargetZoom = Math.max(4.8, Math.min(13.5, stallTargetZoom));
+                }, { passive: false });
+
+                canvas.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    if (e.touches.length === 1) {
+                        onStallDown(e.touches[0].clientX, e.touches[0].clientY);
+                    } else if (e.touches.length === 2) {
+                        stallDragging = false;
+                        const dx = e.touches[0].clientX - e.touches[1].clientX;
+                        const dy = e.touches[0].clientY - e.touches[1].clientY;
+                        stallPinchDist = Math.hypot(dx, dy);
+                    }
+                }, { passive: false });
+
+                canvas.addEventListener('touchmove', (e) => {
+                    e.preventDefault();
+                    if (e.touches.length === 1 && stallDragging) {
+                        onStallMove(e.touches[0].clientX, e.touches[0].clientY);
+                    } else if (e.touches.length === 2 && stallPinchDist > 0) {
+                        const dx = e.touches[0].clientX - e.touches[1].clientX;
+                        const dy = e.touches[0].clientY - e.touches[1].clientY;
+                        const newDist = Math.hypot(dx, dy);
+                        const delta = stallPinchDist - newDist;
+                        stallTargetZoom += delta * 0.025;
+                        stallTargetZoom = Math.max(4.8, Math.min(13.5, stallTargetZoom));
+                        stallPinchDist = newDist;
+                    }
+                }, { passive: false });
+
+                canvas.addEventListener('touchend', onStallUp);
+
+                if (typeof ResizeObserver !== 'undefined') {
+                    const ro = new ResizeObserver(() => resizeStallCanvas());
+                    ro.observe(wrapper);
+                }
+                window.addEventListener('resize', resizeStallCanvas);
+
+                stallInitialized = true;
+                requestAnimationFrame(resizeStallCanvas);
+            } catch (err) {
+                console.error('3D Stall init error:', err);
+            }
+        }
+
+        function animateStall3D() {
+            stallAnimStarted = true;
+            requestAnimationFrame(animateStall3D);
+            if (stallGroup) {
+                if (stallAutoRotate) {
+                    stallTargetRot.y = -0.18 + Math.sin(Date.now() * 0.00055) * 0.28;
+                }
+                stallGroup.rotation.x += (stallTargetRot.x - stallGroup.rotation.x) * 0.1;
+                stallGroup.rotation.y += (stallTargetRot.y - stallGroup.rotation.y) * 0.1;
+            }
+            if (stallCamera) {
+                stallCamera.position.z += (stallTargetZoom - stallCamera.position.z) * 0.12;
+                stallCamera.lookAt(0, 1.15, 0);
+            }
+            if (stallRenderer && stallScene && stallCamera) {
+                stallRenderer.render(stallScene, stallCamera);
+            }
+        }
+
+        window.bootAll3DScenes = function() {
+            if (typeof THREE === 'undefined') return;
+            init3DTire();
+            if (!tireAnimStarted) animate3D();
+
+            init3DStall();
+            if (!stallAnimStarted) animateStall3D();
+        };
+
+        // Initialize Everything Safely on DOMContentLoaded + Window Load
+        document.addEventListener('DOMContentLoaded', () => {
+            syncPhoneLinks();
+            updateFareEstimate();
+            window.bootAll3DScenes();
+        });
+
+        window.addEventListener('load', () => {
+            syncPhoneLinks();
+            updateFareEstimate();
+            window.bootAll3DScenes();
+            resizeStallCanvas();
+        });
+    </script>
+</body>
+</html>
